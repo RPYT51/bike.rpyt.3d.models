@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina 3D · Bikes, peças e personagem</title>
+<style>
+:root{--navy:#061936;--ink:#11233b;--line:#d9e2e9;--muted:#54677c;--teal:#00645c;--lime:#d6fa38;--stage:#e8eff3;font:16px/1.42 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f4f7f8}*{box-sizing:border-box}body{margin:0}button,input,select,a{color:inherit;font:inherit}button,a{cursor:pointer;touch-action:manipulation}button,select,input{border:0}button,a{transition:border-color .15s,background .15s,box-shadow .15s}button{padding:0;background:none}a{text-decoration:none}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #06988f;outline-offset:2px}[hidden]{display:none!important}
+main,header>div{width:min(1410px,93%);margin:auto}header{background:var(--navy);color:white;overflow:hidden}header>div{position:relative;display:flex;align-items:center;min-height:261px;padding:32px 0}.hero{position:absolute;right:-1%;height:112%;width:55%;object-fit:contain;mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 80%,transparent 100%)}.intro{z-index:1}.eyebrow{display:flex;align-items:center;gap:11px;color:var(--lime);font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:27px;height:13px;transform:skewX(-25deg);background:linear-gradient(90deg,var(--lime) 0 23%,transparent 23% 36%,var(--lime) 36% 59%,transparent 59% 72%,var(--lime) 72%)}h1{font-size:clamp(48px,6.7vw,90px);font-weight:850;letter-spacing:-.065em;line-height:1;margin:11px 0 20px}h1 i{font-style:normal;color:#51dace}header p{color:#d6dfec;margin:0;letter-spacing:.01em;font-size:15px}.toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:24px 0 19px;flex-wrap:wrap}.tabs,.search,.nav,.row,.actions,.control{display:flex;align-items:center;gap:8px}.tabs{gap:3px;border-radius:14px;background:#e1e9ef;padding:4px;flex-wrap:wrap}.tabs button,.toggle button{padding:10px 16px;border-radius:11px;color:#40556d;font-size:14px;font-weight:680}.tabs button:hover{color:black;background:#d5e0e9}.tabs button.active,.toggle button.active{color:white;background:var(--navy);box-shadow:0 2px 4px #02132b18}.tabs button span{opacity:.76;margin-left:5px;font-size:12px}.search{flex:1;justify-content:flex-end;min-width:min(100%,340px)}select,.field{border-radius:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);font-size:14px;height:48px}.field{display:flex;align-items:center;gap:10px;flex:1;max-width:365px}.field input{width:100%;min-width:0;outline:0;background:none;padding:0}.field:focus-within{outline:2px solid #007a79}select{min-width:0;max-width:46%;cursor:pointer}.meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;color:var(--muted);font-size:14px;gap:10px}.meta strong{color:var(--ink)}.meta button{color:var(--teal);font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,246px),1fr));gap:18px}.card{overflow:hidden;border-radius:19px;border:1px solid var(--line);background:white;text-align:left;min-width:0;display:flex;flex-direction:column}.card:hover{box-shadow:0 6px 17px #162d4713;border-color:#99b3c6}.art{width:100%;aspect-ratio:1.28;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(150deg,#f1f5f7,#e6edf1)}.art img{position:absolute;height:95%;width:94%;object-fit:contain;transition:transform .18s}.bike .art img{height:117%;width:103%}.card:hover img{transform:scale(1.046)}.txt{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;padding:15px 18px 17px;flex:1}.sub,.small{font-size:12px;font-weight:550;color:var(--muted)}.txt b{display:block;line-height:1.25;margin-top:4px;font-size:17px;letter-spacing:-.02em}.txt em{font-style:normal;color:#486076;font-size:19px}.sub{color:var(--teal)}.nav{justify-content:center;padding:28px 0;gap:20px;font-size:14px}.unit,.link{border:1px solid var(--line);border-radius:10px;background:white;display:inline-flex;align-items:center;justify-content:center;font-weight:640;font-size:14px;padding:10px 14px;gap:6px}.unit:hover,.link:hover{border-color:#85a2ad;background:#ecf7f5}button:disabled{opacity:.45;pointer-events:none}.card .sub{display:block}footer{margin:4px 0 30px;padding:19px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}#empty{padding:4em 10px;font-size:18px;text-align:center}#empty p{margin:0 0 15px}.subhead{font-weight:700;color:var(--teal);font-size:13px;line-height:1.3}
+dialog{padding:0;border:0;width:min(1220px,96%);max-width:none;max-height:95dvh;border-radius:23px;color:inherit;background:white;box-shadow:0 30px 80px #0004}dialog::backdrop{background:#02122dd4;backdrop-filter:blur(5px)}body:has(dialog[open]){overflow:hidden}.bar{display:flex;align-items:center;justify-content:space-between;padding:17px 22px;border-bottom:1px solid var(--line);gap:10px}.bar h2{margin:3px 0 0;font-size:clamp(18px,2vw,26px);line-height:1.2;letter-spacing:-.025em}.tiny{padding:0;width:40px;height:40px;line-height:1;font-size:23px;flex-shrink:0}.bar .actions{flex-shrink:0}.bar .close{background:#10233a;color:white;border-color:#10233a;margin-left:5px}.inside{display:grid;grid-template-columns:minmax(0,1fr) 316px}.space{padding:17px 20px 17px;min-width:0}.stage{position:relative;border-radius:16px;overflow:hidden;background:var(--stage);height:clamp(310px,58dvh,672px);touch-action:none;user-select:none;cursor:grab}.stage.dark{background:#0a1830}.stage:active{cursor:grabbing}.stage img,.stage canvas{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.stage .control{position:absolute;top:12px;left:12px;gap:4px;cursor:default}.control .unit{border-color:#13264512;font-size:18px;min-height:36px;min-width:36px;width:auto;padding:5px 10px;line-height:1}.control #reset{font-size:13px}.control #bg{margin-left:5px}.stage .hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:12px;padding:6px 12px;border-radius:20px;background:#fffE;color:#334861;text-align:center;width:max-content;max-width:90%;pointer-events:none}.side{margin:0;border-left:1px solid var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:15px}.toggle{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);padding:3px;border-radius:13px;background:#eef3f6}.toggle button{padding:10px 4px}.link{font-size:14px;min-height:42px}.link.primary{background:#08665d;color:#fff;border-color:#08665d}.link.primary:hover{background:#00554e}.links{display:grid;gap:8px;margin-top:auto;padding-top:6px}.info{font-size:13px;line-height:1.55;color:var(--muted);margin:0}.path{font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere;line-height:1.6;color:#3b526b;padding:13px;border-radius:12px;background:#f2f6f8}.thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin-top:11px}.thumbs button{border:2px solid transparent;background:#eff3f6;border-radius:10px;font-size:11px;line-height:1.25;padding:3px 0 5px;color:#405469;overflow:hidden}.thumbs img{display:block;width:100%;height:clamp(40px,7.3dvh,73px);object-fit:contain}.thumbs button.active{border-color:#008072;background:#e3f9f5;color:#075853;font-weight:700}.thumbs button:hover{border-color:#7fb1b4}#groups{max-width:100%;width:100%;margin:6px 0}#notes{color:#864218;line-height:1.4;font-size:13px}.summary{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}.summary strong{color:var(--ink)}.spinhelp{min-height:80px;margin-top:14px;display:flex;gap:14px;align-items:center;justify-content:space-between}.spinhelp span{font-size:13px;line-height:1.55;color:var(--muted)}.spinhelp button{white-space:nowrap}
+@media(max-width:900px){.search{justify-content:flex-start}.field{max-width:none}.inside{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line);gap:12px;padding:15px 20px}.links{grid-template-columns:1fr 1fr;padding:0}.path{display:none}.stage{height:45dvh;min-height:260px}.bar{padding:12px 15px}.toggle{order:-1}.actions{gap:5px}.bar .unit{width:34px;height:34px}.space{padding:12px 16px}.spinhelp{min-height:44px}}
+@media(max-width:665px){header>div{min-height:189px}.hero{opacity:.63;right:-9%;width:65%;mask-image:linear-gradient(90deg,transparent,#000 42%)}.intro{max-width:68%;text-shadow:0 1px 10px #061936}h1{font-size:43px;letter-spacing:-.065em;margin:12px 0}header p{font-size:13px;max-width:180px}.eyebrow{font-size:9px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border-radius:13px}.txt{padding:11px 10px}.txt .sub{font-size:11px}.txt b{font-size:14px}.txt em{display:none}.toolbar{margin:15px 0 14px;gap:10px}.tabs{width:100%;justify-content:space-between;gap:0}.tabs button{font-size:13px;padding:10px 7px;flex:1}.tabs button span{display:none}.search{width:100%}select,.field{font-size:13px;padding:9px;height:44px}dialog{width:98%;max-height:97dvh;border-radius:16px}.thumbs{gap:4px;grid-template-columns:repeat(4,1fr)}.thumbs button{font-size:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:1px 0 4px}.thumbs img{height:31px}.stage{height:37dvh;min-height:215px}.bar h2{font-size:17px}.subhead{font-size:11px}.bar .actions .unit:not(.close){display:none}.side{padding:10px 12px}.space{padding:8px}.link{font-size:13px;padding:8px 5px}.spinhelp{gap:8px}.spinhelp span{font-size:12px}.nav{gap:10px}.control .unit{min-height:30px;min-width:30px;padding:4px 7px}.stage .hint{bottom:6px}.meta{font-size:13px}.info{font-size:12px}.bar{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div><img src="_catalogo/Capa.png" class="hero" alt=""><div class="intro"><div class="eyebrow">Coleção de ciclismo</div><h1>Oficina <i>3D</i></h1><p>269 modelos · 8 ângulos por item · PNG e GLB</p></div></div></header>
+<main>
+<section class="toolbar" id="tools" aria-label="Seleção de modelos"><div class="tabs" id="tabs"></div><div class="search"><label class="field"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#526a7c" stroke-width="2.1" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/></svg><input id="query" type="search" placeholder="Buscar modelo ou cor" aria-label="Buscar modelo ou cor"></label><select id="category" aria-label="Filtrar por categoria"></select></div></section>
+<div class="meta"><span id="count" aria-live="polite"></span><button id="clear" hidden>Limpar filtros</button></div>
+<section class="grid" id="grid" aria-label="Modelos"></section><div id="empty" hidden><p>Nenhum modelo encontrado.</p><button class="unit" id="showall">Ver a coleção completa</button></div>
+<nav class="nav" id="pagination" aria-label="Páginas"><button class="unit" id="prev">‹ Anterior</button><span id="num"></span><button class="unit" id="next">Próxima ›</button></nav>
+<footer>Os modelos são interpretações estilizadas das linhas de referência. As formas e medidas são ilustrativas. A capa é uma ilustração da coleção. As demais imagens mostram os modelos incluídos.</footer>
+</main>
+<dialog id="view" aria-labelledby="title">
+<div class="bar"><div><div id="catName" class="subhead"></div><h2 id="title"></h2></div><div class="actions"><button class="unit tiny" id="back" aria-label="Modelo anterior" title="Modelo anterior">‹</button><button class="unit tiny" id="forward" aria-label="Próximo modelo" title="Próximo modelo">›</button><button class="unit tiny close" id="exit" aria-label="Fechar">×</button></div></div>
+<div class="inside"><div class="space"><div class="stage" id="stage">
+<img id="photo" draggable="false" alt=""><canvas id="canvas" hidden aria-label="Modelo 3D interativo"></canvas>
+<div class="control"><button id="out" class="unit" aria-label="Diminuir">−</button><button class="unit" id="reset" title="Centralizar e voltar ao tamanho inicial">100%</button><button id="in" class="unit" aria-label="Ampliar">+</button><button id="bg" class="unit" aria-label="Trocar a cor de fundo" title="Trocar a cor de fundo">◐</button></div>
+<div class="hint" id="hint"></div></div>
+<div class="thumbs" id="thumbs"></div><div class="spinhelp" id="spinHelp" hidden><span>Arraste para girar. Use a roda do mouse ou os botões para aproximar.</span><button class="unit" id="center">Vista inicial</button></div>
+</div>
+<aside class="side"><div class="toggle"><button class="active" id="images">8 vistas</button><button id="orbit">Girar em 3D</button></div>
+<div id="groupUI" hidden><label for="groups" class="small">Isolar componente</label><select id="groups"></select></div>
+<div id="notes" hidden></div>
+<div class="summary"><strong>PNG transparente</strong><span id="dim"></span></div>
+<div class="summary"><strong>GLB</strong><span id="bytes"></span></div>
+<div class="path" id="path"></div><p class="info" id="help">Escolha uma miniatura ou use as setas do teclado. Com zoom, arraste a imagem para ver os detalhes.</p>
+<div class="links"><a class="link primary" id="linkP" target="_blank" rel="noopener">Abrir PNG</a><a class="link" id="linkM" download>Salvar modelo GLB</a></div>
+</aside></div></dialog>
+<script>
+const data=[{"id":0,"path":"Peças/Amortecedores traseiros/RockShox Deluxe","size":928,"tri":10288,"bytes":190816},{"id":1,"path":"Peças/Amortecedores traseiros/RockShox Super Deluxe","size":928,"tri":12444,"bytes":232160},{"id":2,"path":"Peças/Amortecedores traseiros/RockShox Monarch","size":928,"tri":10288,"bytes":191580},{"id":3,"path":"Peças/Amortecedores traseiros/RockShox Vivid","size":928,"tri":11384,"bytes":213692},{"id":4,"path":"Peças/Amortecedores traseiros/Fox Float DPS","size":928,"tri":10288,"bytes":191568},{"id":5,"path":"Peças/Amortecedores traseiros/Fox Float X","size":928,"tri":12444,"bytes":232912},{"id":6,"path":"Peças/Amortecedores traseiros/Fox DHX","size":928,"tri":11384,"bytes":214452},{"id":7,"path":"Peças/Amortecedores traseiros/Suntour TriAir","size":928,"tri":12444,"bytes":232920},{"id":8,"path":"Peças/Suspensões dianteiras/RockShox Judy","size":928,"tri":16552,"bytes":312088},{"id":9,"path":"Peças/Suspensões dianteiras/RockShox Recon","size":928,"tri":15528,"bytes":294408},{"id":10,"path":"Peças/Suspensões dianteiras/RockShox Reba","size":928,"tri":16552,"bytes":312080},{"id":11,"path":"Peças/Suspensões dianteiras/RockShox SID","size":928,"tri":16552,"bytes":312080},{"id":12,"path":"Peças/Suspensões dianteiras/RockShox Pike","size":928,"tri":15528,"bytes":293648},{"id":13,"path":"Peças/Suspensões dianteiras/RockShox Lyrik","size":928,"tri":16552,"bytes":312072},{"id":14,"path":"Peças/Suspensões dianteiras/Fox 32","size":928,"tri":16552,"bytes":312828},{"id":15,"path":"Peças/Suspensões dianteiras/Fox 34","size":928,"tri":15528,"bytes":294396},{"id":16,"path":"Peças/Suspensões dianteiras/Fox 36","size":928,"tri":16552,"bytes":312832},{"id":17,"path":"Peças/Suspensões dianteiras/Suntour XCR","size":928,"tri":16552,"bytes":312084},{"id":18,"path":"Peças/Suspensões dianteiras/Suntour Raidon","size":928,"tri":15528,"bytes":295176},{"id":19,"path":"Peças/Suspensões dianteiras/Suntour Epixon","size":928,"tri":16552,"bytes":311324},{"id":20,"path":"Peças/Suspensões dianteiras/Suntour Axon","size":928,"tri":16552,"bytes":312832},{"id":21,"path":"Peças/Guidão/Shimano PRO","size":928,"tri":10444,"bytes":194068},{"id":22,"path":"Peças/Guidão/Race Face Chester","size":928,"tri":10444,"bytes":194068},{"id":23,"path":"Peças/Guidão/Race Face Atlas","size":928,"tri":10444,"bytes":194068},{"id":24,"path":"Peças/Guidão/Renthal Fatbar","size":928,"tri":10444,"bytes":194068},{"id":25,"path":"Peças/Guidão/Spank Oozy","size":928,"tri":10444,"bytes":194060},{"id":26,"path":"Peças/Guidão/Truvativ Descendant","size":928,"tri":10444,"bytes":194064},{"id":27,"path":"Peças/Guidão/FSA Gradient","size":928,"tri":10444,"bytes":194068},{"id":28,"path":"Peças/Guidão/BMX elevado","size":928,"tri":9764,"bytes":180872},{"id":29,"path":"Peças/Guidão/Drop de estrada","size":928,"tri":16032,"bytes":299208},{"id":30,"path":"Peças/Guidão/Drop gravel","size":928,"tri":16032,"bytes":299972},{"id":31,"path":"Peças/Manopla/Trava dupla","size":928,"tri":12608,"bytes":242576},{"id":32,"path":"Peças/Manopla/BMX com flange","size":928,"tri":8960,"bytes":170756},{"id":33,"path":"Peças/Manopla/Anelada","size":928,"tri":19716,"bytes":359764},{"id":34,"path":"Peças/Manopla/Couro costurado","size":928,"tri":9620,"bytes":184508},{"id":35,"path":"Peças/Manopla/Ergonômica","size":928,"tri":22152,"bytes":404336},{"id":36,"path":"Peças/Manopla/Espiral","size":928,"tri":15208,"bytes":292732},{"id":37,"path":"Peças/Mesinha/Race Face Chester","size":928,"tri":7860,"bytes":151888},{"id":38,"path":"Peças/Mesinha/Race Face Turbine","size":928,"tri":9288,"bytes":178100},{"id":39,"path":"Peças/Mesinha/Renthal Apex","size":928,"tri":6048,"bytes":120260},{"id":40,"path":"Peças/Mesinha/Truvativ Hussefelt","size":928,"tri":7860,"bytes":151892},{"id":41,"path":"Peças/Mesinha/Spank Split","size":928,"tri":7968,"bytes":154844},{"id":42,"path":"Peças/Mesinha/FSA Gradient","size":928,"tri":7368,"bytes":142020},{"id":43,"path":"Peças/Mesinha/PRO Tharsis","size":928,"tri":7368,"bytes":142020},{"id":44,"path":"Peças/Mesinha/BMX compacto","size":928,"tri":6048,"bytes":119512},{"id":45,"path":"Peças/Banco/Selle Italia SLR","size":928,"tri":12020,"bytes":230884},{"id":46,"path":"Peças/Banco/Selle Italia X3","size":928,"tri":12020,"bytes":230120},{"id":47,"path":"Peças/Banco/Fizik Antares","size":928,"tri":12020,"bytes":230876},{"id":48,"path":"Peças/Banco/Fizik Argo","size":928,"tri":12020,"bytes":230876},{"id":49,"path":"Peças/Banco/Specialized Power","size":928,"tri":12020,"bytes":230884},{"id":50,"path":"Peças/Banco/WTB Volt","size":928,"tri":12020,"bytes":230880},{"id":51,"path":"Peças/Banco/WTB Silverado","size":928,"tri":12020,"bytes":230120},{"id":52,"path":"Peças/Banco/Prologo Dimension","size":928,"tri":12020,"bytes":230880},{"id":53,"path":"Peças/Banco/BMX acolchoado","size":928,"tri":11068,"bytes":209716},{"id":54,"path":"Peças/Canotes/Shimano PRO","size":928,"tri":7448,"bytes":140152},{"id":55,"path":"Peças/Canotes/KS Rage","size":928,"tri":10008,"bytes":187736},{"id":56,"path":"Peças/Canotes/KS Lev","size":928,"tri":10008,"bytes":187736},{"id":57,"path":"Peças/Canotes/RockShox Reverb","size":928,"tri":10008,"bytes":187744},{"id":58,"path":"Peças/Canotes/Fox Transfer","size":928,"tri":10008,"bytes":188500},{"id":59,"path":"Peças/Canotes/OneUp Dropper Post","size":928,"tri":10008,"bytes":187740},{"id":60,"path":"Peças/Canotes/TranzX","size":928,"tri":10008,"bytes":187736},{"id":61,"path":"Peças/Pneus/Maxxis Ikon","size":928,"tri":44168,"bytes":1083960},{"id":62,"path":"Peças/Pneus/Maxxis Ardent","size":928,"tri":38984,"bytes":942256},{"id":63,"path":"Peças/Pneus/Maxxis Rekon","size":928,"tri":38120,"bytes":918644},{"id":64,"path":"Peças/Pneus/Maxxis Forekaster","size":928,"tri":37256,"bytes":895028},{"id":65,"path":"Peças/Pneus/Maxxis Minion DHF","size":928,"tri":51944,"bytes":1297276},{"id":66,"path":"Peças/Pneus/Maxxis Minion DHR II","size":928,"tri":55400,"bytes":1391744},{"id":67,"path":"Peças/Pneus/Maxxis Aggressor","size":928,"tri":60584,"bytes":1533444},{"id":68,"path":"Peças/Pneus/Schwalbe Racing Ralph","size":928,"tri":45464,"bytes":1119388},{"id":69,"path":"Peças/Pneus/Schwalbe Racing Ray","size":928,"tri":41576,"bytes":1013120},{"id":70,"path":"Peças/Pneus/Schwalbe Nobby Nic","size":928,"tri":37256,"bytes":895028},{"id":71,"path":"Peças/Pneus/Continental Cross King","size":928,"tri":42872,"bytes":1048524},{"id":72,"path":"Peças/Pneus/Continental Mountain King","size":928,"tri":57992,"bytes":1462592},{"id":73,"path":"Peças/Rodas/Shimano MT400","size":928,"tri":20488,"bytes":413664},{"id":74,"path":"Peças/Rodas/Shimano MT410","size":928,"tri":20488,"bytes":413680},{"id":75,"path":"Peças/Rodas/Shimano Deore MT510","size":928,"tri":19768,"bytes":398216},{"id":76,"path":"Peças/Rodas/DT Swiss 370","size":928,"tri":20488,"bytes":413672},{"id":77,"path":"Peças/Rodas/DT Swiss 350","size":928,"tri":19984,"bytes":404120},{"id":78,"path":"Peças/Rodas/DT Swiss 240","size":928,"tri":19264,"bytes":387140},{"id":79,"path":"Peças/Rodas/Novatec D041-D042","size":928,"tri":20704,"bytes":419576},{"id":80,"path":"Peças/Rodas/Hope Pro 4","size":928,"tri":20704,"bytes":419576},{"id":81,"path":"Peças/Rodas/Hope Pro 5","size":928,"tri":19984,"bytes":403360},{"id":82,"path":"Peças/Rodas/Industry Nine Hydra","size":928,"tri":19984,"bytes":403356},{"id":83,"path":"Peças/Cubos/Shimano MT400","size":928,"tri":15416,"bytes":291692},{"id":84,"path":"Peças/Cubos/Shimano MT410","size":928,"tri":14776,"bytes":280940},{"id":85,"path":"Peças/Cubos/Shimano Deore MT510","size":928,"tri":14776,"bytes":280944},{"id":86,"path":"Peças/Cubos/DT Swiss 370","size":928,"tri":15416,"bytes":291696},{"id":87,"path":"Peças/Cubos/DT Swiss 350","size":928,"tri":14992,"bytes":286852},{"id":88,"path":"Peças/Cubos/DT Swiss 240","size":928,"tri":14992,"bytes":286852},{"id":89,"path":"Peças/Cubos/Novatec D041-D042","size":928,"tri":15632,"bytes":298372},{"id":90,"path":"Peças/Cubos/Hope Pro 4","size":928,"tri":14992,"bytes":286844},{"id":91,"path":"Peças/Cubos/Hope Pro 5","size":928,"tri":14992,"bytes":286852},{"id":92,"path":"Peças/Cubos/Industry Nine Hydra","size":928,"tri":15632,"bytes":298372},{"id":93,"path":"Peças/Discos de freio/160 mm • Urbano","size":928,"tri":13840,"bytes":294044},{"id":94,"path":"Peças/Discos de freio/180 mm • Trilha","size":928,"tri":14060,"bytes":289788},{"id":95,"path":"Peças/Discos de freio/203 mm • Enduro","size":928,"tri":14980,"bytes":322380},{"id":96,"path":"Peças/Discos de freio/220 mm • Downhill","size":928,"tri":17432,"bytes":362440},{"id":97,"path":"Peças/Cassetes/Shimano HG200","size":928,"tri":23596,"bytes":458808},{"id":98,"path":"Peças/Cassetes/Shimano HG400","size":928,"tri":32024,"bytes":625640},{"id":99,"path":"Peças/Cassetes/Shimano Deore M5100","size":928,"tri":45396,"bytes":886248},{"id":100,"path":"Peças/Cassetes/Shimano Deore M6100","size":928,"tri":45772,"bytes":874876},{"id":101,"path":"Peças/Cassetes/Shimano SLX M7100","size":928,"tri":46744,"bytes":901444},{"id":102,"path":"Peças/Cassetes/Shimano XT M8100","size":928,"tri":47716,"bytes":928012},{"id":103,"path":"Peças/Cassetes/SRAM PG-1210","size":928,"tri":46856,"bytes":897652},{"id":104,"path":"Peças/Cassetes/SRAM NX Eagle","size":928,"tri":47936,"bytes":927940},{"id":105,"path":"Peças/Cassetes/SRAM GX Eagle","size":928,"tri":48196,"bytes":936644},{"id":106,"path":"Peças/Pedivelas/Shimano Tourney","size":928,"tri":19676,"bytes":386492},{"id":107,"path":"Peças/Pedivelas/Shimano Deore","size":928,"tri":11284,"bytes":228132},{"id":108,"path":"Peças/Pedivelas/Shimano SLX","size":928,"tri":11476,"bytes":231584},{"id":109,"path":"Peças/Pedivelas/Shimano XT","size":928,"tri":11284,"bytes":228140},{"id":110,"path":"Peças/Pedivelas/Shimano XTR","size":928,"tri":11476,"bytes":230820},{"id":111,"path":"Peças/Pedivelas/SRAM NX Eagle","size":928,"tri":11864,"bytes":241592},{"id":112,"path":"Peças/Pedivelas/SRAM GX Eagle","size":928,"tri":12056,"bytes":244288},{"id":113,"path":"Peças/Pedivelas/SRAM Descendant","size":928,"tri":11668,"bytes":235040},{"id":114,"path":"Peças/Pedivelas/Race Face Aeffect","size":928,"tri":11284,"bytes":227364},{"id":115,"path":"Peças/Pedivelas/Race Face Turbine","size":928,"tri":12248,"bytes":248508},{"id":116,"path":"Peças/Movimento central/Shimano BB-UN300","size":928,"tri":19688,"bytes":392008},{"id":117,"path":"Peças/Movimento central/Shimano BB-MT501","size":928,"tri":18576,"bytes":369212},{"id":118,"path":"Peças/Movimento central/Shimano SM-BB52","size":928,"tri":18576,"bytes":369208},{"id":119,"path":"Peças/Movimento central/Shimano BB-MT800","size":928,"tri":18576,"bytes":369212},{"id":120,"path":"Peças/Movimento central/SRAM DUB","size":928,"tri":18576,"bytes":369968},{"id":121,"path":"Peças/Movimento central/Race Face Cinch","size":928,"tri":18576,"bytes":369980},{"id":122,"path":"Peças/Direção/FSA Orbit","size":928,"tri":12360,"bytes":228108},{"id":123,"path":"Peças/Direção/FSA No.42","size":928,"tri":12360,"bytes":228116},{"id":124,"path":"Peças/Direção/Cane Creek 40","size":928,"tri":12360,"bytes":228120},{"id":125,"path":"Peças/Direção/Cane Creek 110","size":928,"tri":12360,"bytes":228132},{"id":126,"path":"Peças/Direção/Ritchey Comp","size":928,"tri":12360,"bytes":228120},{"id":127,"path":"Peças/Direção/Neco H148","size":928,"tri":12360,"bytes":228120},{"id":128,"path":"Peças/Pedais/Shimano PD-EF202","size":928,"tri":8928,"bytes":200876},{"id":129,"path":"Peças/Pedais/Shimano PD-M520","size":928,"tri":9560,"bytes":184152},{"id":130,"path":"Peças/Pedais/Shimano PD-M540","size":928,"tri":9560,"bytes":184152},{"id":131,"path":"Peças/Pedais/Crankbrothers Stamp","size":928,"tri":6768,"bytes":141076},{"id":132,"path":"Peças/Pedais/Crankbrothers Candy","size":928,"tri":11192,"bytes":225428},{"id":133,"path":"Peças/Pedais/Race Face Chester","size":928,"tri":6768,"bytes":141080},{"id":134,"path":"Peças/Pedais/Wellgo MG-1","size":928,"tri":8928,"bytes":201632},{"id":135,"path":"Peças/Freios/Shimano MT200","size":928,"tri":9924,"bytes":197612},{"id":136,"path":"Peças/Freios/Shimano MT410","size":928,"tri":9924,"bytes":199132},{"id":137,"path":"Peças/Freios/Shimano MT501","size":928,"tri":12804,"bytes":250208},{"id":138,"path":"Peças/Freios/Shimano Deore M6100","size":928,"tri":9924,"bytes":199136},{"id":139,"path":"Peças/Freios/Shimano SLX M7100","size":928,"tri":9924,"bytes":199888},{"id":140,"path":"Peças/Freios/Shimano XT M8100","size":928,"tri":13000,"bytes":253740},{"id":141,"path":"Peças/Freios/Shimano XTR M9100","size":928,"tri":10120,"bytes":202652},{"id":142,"path":"Peças/Freios/SRAM Level","size":928,"tri":9924,"bytes":199888},{"id":143,"path":"Peças/Freios/SRAM Guide","size":928,"tri":12804,"bytes":250984},{"id":144,"path":"Peças/Freios/SRAM G2","size":928,"tri":13000,"bytes":255260},{"id":145,"path":"Peças/Freios/SRAM Code","size":928,"tri":13000,"bytes":255268},{"id":146,"path":"Peças/Freios/Magura MT Sport","size":928,"tri":9924,"bytes":198372},{"id":147,"path":"Peças/Freios/Magura MT5","size":928,"tri":12804,"bytes":250980},{"id":148,"path":"Peças/Freios/Magura MT7","size":928,"tri":13000,"bytes":254512},{"id":149,"path":"Peças/Pastilhas/Orgânica","size":928,"tri":1608,"bytes":36800},{"id":150,"path":"Peças/Pastilhas/Metálica","size":928,"tri":1608,"bytes":36808},{"id":151,"path":"Peças/Pastilhas/Com dissipador","size":928,"tri":3552,"bytes":89952},{"id":152,"path":"Peças/Câmbio traseiro/Curto urbano","size":928,"tri":11004,"bytes":210308},{"id":153,"path":"Peças/Câmbio traseiro/Médio 9v","size":928,"tri":11004,"bytes":211060},{"id":154,"path":"Peças/Câmbio traseiro/Trilha 10v","size":928,"tri":11004,"bytes":211068},{"id":155,"path":"Peças/Câmbio traseiro/Enduro 12v","size":928,"tri":11004,"bytes":211072},{"id":156,"path":"Peças/Câmbio traseiro/Longo 12v","size":928,"tri":11004,"bytes":211068},{"id":157,"path":"Peças/Câmbio dianteiro/Duplo","size":928,"tri":3216,"bytes":66680},{"id":158,"path":"Peças/Câmbio dianteiro/Triplo","size":928,"tri":3324,"bytes":70396},{"id":159,"path":"Peças/Trocadores/Gatilho 8v","size":928,"tri":3736,"bytes":85672},{"id":160,"path":"Peças/Trocadores/Gatilho 10v","size":928,"tri":3736,"bytes":85668},{"id":161,"path":"Peças/Trocadores/Gatilho 12v","size":928,"tri":3736,"bytes":85676},{"id":162,"path":"Peças/Correntes/Shimano HG40","size":928,"tri":11776,"bytes":355108},{"id":163,"path":"Peças/Correntes/Shimano HG54","size":928,"tri":12288,"bytes":371232},{"id":164,"path":"Peças/Correntes/Shimano HG601","size":928,"tri":12288,"bytes":371232},{"id":165,"path":"Peças/Correntes/Shimano HG701","size":928,"tri":13736,"bytes":417168},{"id":166,"path":"Peças/Correntes/Shimano M6100","size":928,"tri":14248,"bytes":432532},{"id":167,"path":"Peças/Correntes/SRAM PC-1110","size":928,"tri":13824,"bytes":417312},{"id":168,"path":"Peças/Correntes/SRAM PC-1130","size":928,"tri":15344,"bytes":465604},{"id":169,"path":"Peças/Correntes/SRAM GX Eagle","size":928,"tri":15928,"bytes":483312},{"id":170,"path":"Peças/Correntes/SRAM XX1 Eagle","size":928,"tri":16440,"bytes":499436},{"id":171,"path":"Peças/Grupos de transmissão/Shimano Tourney","size":1056,"tri":61820,"bytes":1249344},{"id":172,"path":"Peças/Grupos de transmissão/Shimano Altus","size":1056,"tri":61820,"bytes":1250404},{"id":173,"path":"Peças/Grupos de transmissão/Shimano Acera","size":1056,"tri":70248,"bytes":1418152},{"id":174,"path":"Peças/Grupos de transmissão/Shimano Alivio","size":1056,"tri":61856,"bytes":1258580},{"id":175,"path":"Peças/Grupos de transmissão/Shimano Deore","size":1056,"tri":75228,"bytes":1518876},{"id":176,"path":"Peças/Grupos de transmissão/Shimano SLX","size":1056,"tri":75796,"bytes":1510968},{"id":177,"path":"Peças/Grupos de transmissão/Shimano XT","size":1056,"tri":76576,"bytes":1534372},{"id":178,"path":"Peças/Grupos de transmissão/Shimano XTR","size":1056,"tri":77740,"bytes":1563648},{"id":179,"path":"Peças/Grupos de transmissão/SRAM SX Eagle","size":1056,"tri":77268,"bytes":1544064},{"id":180,"path":"Peças/Grupos de transmissão/SRAM NX Eagle","size":1056,"tri":77268,"bytes":1544060},{"id":181,"path":"Peças/Grupos de transmissão/SRAM GX Eagle","size":1056,"tri":78540,"bytes":1576872},{"id":182,"path":"Peças/Grupos de transmissão/SRAM X01 Eagle","size":1056,"tri":78412,"bytes":1576972},{"id":183,"path":"Peças/Grupos de transmissão/SRAM XX1 Eagle","size":1056,"tri":78800,"bytes":1586372},{"id":184,"path":"Peças/Grupos de transmissão/Microshift Advent","size":1056,"tri":61856,"bytes":1258736},{"id":185,"path":"Peças/Grupos de transmissão/Microshift Advent X","size":1056,"tri":76192,"bytes":1540016},{"id":186,"path":"Peças/Quadro/Hardtail","size":1184,"tri":12288,"bytes":239804},{"id":187,"path":"Peças/Quadro/Full Suspension","size":1184,"tri":30800,"bytes":592300},{"id":188,"path":"Peças/Quadro/Downhill","size":1184,"tri":29740,"bytes":573832},{"id":189,"path":"Peças/Quadro/Enduro","size":1184,"tri":30800,"bytes":592884},{"id":190,"path":"Peças/Quadro/XC (Cross Country)","size":1184,"tri":12288,"bytes":239808},{"id":191,"path":"Peças/Quadro/Dirt Jump","size":1184,"tri":12012,"bytes":233228},{"id":192,"path":"Peças/Quadro/BMX","size":1184,"tri":10912,"bytes":213664},{"id":193,"path":"Peças/Quadro/Gravel","size":1184,"tri":12288,"bytes":239804},{"id":194,"path":"Peças/Quadro/Speed","size":1184,"tri":12708,"bytes":249144},{"id":195,"path":"Bikes/01 Hardtail - Maré","size":1440,"tri":304704,"bytes":6486816},{"id":196,"path":"Bikes/02 Full Suspension - Bosque","size":1440,"tri":332864,"bytes":7004484},{"id":197,"path":"Bikes/03 Downhill - Impacto","size":1440,"tri":316844,"bytes":6689108},{"id":198,"path":"Bikes/04 Enduro - Vulcão","size":1440,"tri":342684,"bytes":7165192},{"id":199,"path":"Bikes/05 XC - Pulso","size":1440,"tri":337880,"bytes":7220916},{"id":200,"path":"Bikes/06 Dirt Jump - Faísca","size":1440,"tri":242610,"bytes":5217388},{"id":201,"path":"Bikes/07 BMX - Vértice","size":1440,"tri":162466,"bytes":3245888},{"id":202,"path":"Bikes/08 Gravel - Cerrado","size":1440,"tri":280628,"bytes":5800404},{"id":203,"path":"Bikes/09 Speed - Órbita","size":1440,"tri":236288,"bytes":4744096},{"id":204,"path":"Peças/Extras/Garupa/Bagageiro com mola","size":928,"tri":6368,"bytes":131940},{"id":205,"path":"Peças/Extras/Garupa/Almofadada","size":928,"tri":8112,"bytes":176096},{"id":206,"path":"Peças/Extras/Garupa/Plataforma de madeira","size":928,"tri":6972,"bytes":146400},{"id":207,"path":"Peças/Extras/Pedaleira/BMX frisada","size":928,"tri":11400,"bytes":207772},{"id":208,"path":"Peças/Extras/Pedaleira/Aço canelado","size":928,"tri":3504,"bytes":71788},{"id":209,"path":"Peças/Extras/Pedaleira/Tração emborrachada","size":928,"tri":24504,"bytes":644004},{"id":210,"path":"Peças/Extras/Paralamas/Urbano","size":928,"tri":13156,"bytes":249168},{"id":211,"path":"Peças/Extras/Paralamas/MTB curto","size":928,"tri":11340,"bytes":213608},{"id":212,"path":"Peças/Extras/Paralamas/Clássico","size":928,"tri":13156,"bytes":250700},{"id":213,"path":"Peças/Extras/Farol/Cilíndrico","size":928,"tri":8260,"bytes":157036},{"id":214,"path":"Peças/Extras/Farol/LED duplo","size":928,"tri":5352,"bytes":113844},{"id":215,"path":"Peças/Extras/Farol/Retrô","size":928,"tri":9508,"bytes":181092},{"id":216,"path":"Peças/Extras/Cestinha/Aramada","size":928,"tri":16932,"bytes":324784},{"id":217,"path":"Peças/Extras/Cestinha/Vime","size":928,"tri":35916,"bytes":669624},{"id":218,"path":"Peças/Extras/Cestinha/Com alça","size":928,"tri":19828,"bytes":373392},{"id":219,"path":"Peças/Raios e nipples/Aço inox","size":928,"tri":3444,"bytes":66976},{"id":220,"path":"Peças/Raios e nipples/Reforçados","size":928,"tri":3444,"bytes":68468},{"id":221,"path":"Peças/Câmaras de ar/Aro 20","size":928,"tri":5440,"bytes":101252},{"id":222,"path":"Peças/Câmaras de ar/Aro 26","size":928,"tri":5440,"bytes":101252},{"id":223,"path":"Peças/Câmaras de ar/Aro 29","size":928,"tri":5620,"bytes":104848},{"id":224,"path":"Peças/Abraçadeiras de selim/Blocagem","size":928,"tri":2952,"bytes":58440},{"id":225,"path":"Peças/Abraçadeiras de selim/Parafuso","size":928,"tri":2424,"bytes":48216},{"id":226,"path":"Peças/Abraçadeiras de selim/Blocagem leve","size":928,"tri":2952,"bytes":58440},{"id":227,"path":"Peças/Protetor de quadro/Borracha","size":928,"tri":3032,"bytes":72404},{"id":228,"path":"Peças/Protetor de quadro/Reforçado","size":928,"tri":3248,"bytes":77552},{"id":229,"path":"Peças/Protetor de corrente/Coroa","size":928,"tri":3860,"bytes":76332},{"id":230,"path":"Peças/Protetor de corrente/Coroa e corrente","size":928,"tri":4268,"bytes":87760},{"id":231,"path":"Personagem/Boneco/01 Urbano","size":1184,"tri":130160,"bytes":2523424},{"id":232,"path":"Personagem/Boneco/02 Trilha","size":1184,"tri":153096,"bytes":2961184},{"id":233,"path":"Personagem/Boneco/03 Passeio","size":1184,"tri":139852,"bytes":2712200},{"id":234,"path":"Personagem/Parte de Cima/Camisetas manga curta/Grafite","size":928,"tri":20008,"bytes":383248},{"id":235,"path":"Personagem/Parte de Cima/Camisetas manga curta/Azul","size":928,"tri":20008,"bytes":383240},{"id":236,"path":"Personagem/Parte de Cima/Camisetas manga curta/Vermelho","size":928,"tri":20008,"bytes":383244},{"id":237,"path":"Personagem/Parte de Cima/Camisetas manga curta/Verde menta","size":928,"tri":20008,"bytes":383240},{"id":238,"path":"Personagem/Parte de Cima/Camisetas manga curta/Branco gelo","size":928,"tri":20008,"bytes":383240},{"id":239,"path":"Personagem/Parte de Cima/Camisetas manga comprida/Grafite","size":928,"tri":25944,"bytes":491436},{"id":240,"path":"Personagem/Parte de Cima/Camisetas manga comprida/Azul","size":928,"tri":25944,"bytes":491428},{"id":241,"path":"Personagem/Parte de Cima/Camisetas manga comprida/Vermelho","size":928,"tri":25944,"bytes":491428},{"id":242,"path":"Personagem/Parte de Cima/Camisetas manga comprida/Verde menta","size":928,"tri":25944,"bytes":491428},{"id":243,"path":"Personagem/Parte de Cima/Camisetas manga comprida/Branco gelo","size":928,"tri":25944,"bytes":491428},{"id":244,"path":"Personagem/Parte de Cima/Boné/Grafite","size":928,"tri":20812,"bytes":395304},{"id":245,"path":"Personagem/Parte de Cima/Boné/Azul","size":928,"tri":20812,"bytes":395296},{"id":246,"path":"Personagem/Parte de Cima/Boné/Vermelho","size":928,"tri":20812,"bytes":395296},{"id":247,"path":"Personagem/Parte de Cima/Boné/Verde menta","size":928,"tri":20812,"bytes":395296},{"id":248,"path":"Personagem/Parte de Cima/Boné/Branco gelo","size":928,"tri":20812,"bytes":395296},{"id":249,"path":"Personagem/Parte de Cima/Óculos/Grafite","size":928,"tri":9692,"bytes":189416},{"id":250,"path":"Personagem/Parte de Cima/Óculos/Azul","size":928,"tri":9692,"bytes":189412},{"id":251,"path":"Personagem/Parte de Cima/Óculos/Vermelho","size":928,"tri":9692,"bytes":189412},{"id":252,"path":"Personagem/Parte de Cima/Óculos/Verde menta","size":928,"tri":9692,"bytes":189412},{"id":253,"path":"Personagem/Parte de Cima/Óculos/Branco gelo","size":928,"tri":9692,"bytes":189412},{"id":254,"path":"Personagem/Parte de Baixo/Calças/Grafite","size":928,"tri":17236,"bytes":339332},{"id":255,"path":"Personagem/Parte de Baixo/Calças/Azul","size":928,"tri":17236,"bytes":339324},{"id":256,"path":"Personagem/Parte de Baixo/Calças/Vermelho","size":928,"tri":17236,"bytes":339328},{"id":257,"path":"Personagem/Parte de Baixo/Calças/Verde menta","size":928,"tri":17236,"bytes":339328},{"id":258,"path":"Personagem/Parte de Baixo/Calças/Branco gelo","size":928,"tri":17236,"bytes":339324},{"id":259,"path":"Personagem/Parte de Baixo/Tênis/Grafite","size":928,"tri":40704,"bytes":803492},{"id":260,"path":"Personagem/Parte de Baixo/Tênis/Azul","size":928,"tri":40704,"bytes":803488},{"id":261,"path":"Personagem/Parte de Baixo/Tênis/Vermelho","size":928,"tri":40704,"bytes":803488},{"id":262,"path":"Personagem/Parte de Baixo/Tênis/Verde menta","size":928,"tri":40704,"bytes":803488},{"id":263,"path":"Personagem/Parte de Baixo/Tênis/Branco gelo","size":928,"tri":40704,"bytes":803488},{"id":264,"path":"Personagem/Parte de Baixo/Joelheiras/Grafite","size":928,"tri":17000,"bytes":331272},{"id":265,"path":"Personagem/Parte de Baixo/Joelheiras/Azul","size":928,"tri":17000,"bytes":331268},{"id":266,"path":"Personagem/Parte de Baixo/Joelheiras/Vermelho","size":928,"tri":17000,"bytes":331268},{"id":267,"path":"Personagem/Parte de Baixo/Joelheiras/Verde menta","size":928,"tri":17000,"bytes":331268},{"id":268,"path":"Personagem/Parte de Baixo/Joelheiras/Branco gelo","size":928,"tri":17000,"bytes":331264}], angles=["01_Perspectiva.png", "02_Direita.png", "03_Frente.png", "04_Esquerda.png", "05_Traseira.png", "06_Superior.png", "07_Perspectiva_traseira.png", "08_Inferior.png"];
+const $=id=>document.getElementById(id);
+const all=['Tudo','Bikes','Peças','Personagem'], labels=['Perspectiva','Direita','Frente','Esquerda','Traseira','Superior','Traseira ¾','Inferior'];
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const types=['Quadro','Banco','Pedais','Freios','Mesinha','Manopla','Guidão','Garupa','Pedaleira','Paralamas','Farol','Cestinha'];
+for(const a of data){
+ const parts=a.path.split('/');a.root=parts[0];a.name=parts.at(-1);a.cat=parts.at(-2);
+ a.folder=parts.slice(0,-1).join(' / ');
+ if(a.root==='Bikes'){a.cat='Bikes completas';a.name=a.name.slice(3).replace(' - ',' · ')}
+ if(a.cat==='Boneco')a.name=a.name.slice(3);
+ a.sort=a.root==='Bikes'?0:a.cat==='Boneco'?1:a.root==='Personagem'?4:types.includes(a.cat)?2:3;
+ a.search=fold(a.path+' '+a.cat+(a.cat==='Banco'?' selim selins':'')+(a.cat==='Mesinha'?' mesa':''));
+}
+const sorted=[...data].sort((a,b)=>a.sort-b.sort||(a.sort===2?types.indexOf(a.cat)-types.indexOf(b.cat):0));
+const pathTo=(a,file)=>[...a.path.split('/'),file].map(encodeURIComponent).join('/');
+let root=0,results=[],page=0,selected=0,current=null,angle=0,zoom=1,dx=0,dy=0,drag=null,mode=false,asking=-1;
+const per=24;
+function btn(cls,text,container,fn){
+ const b=document.createElement('button');b.className=cls;b.textContent=text;b.onclick=fn;container.appendChild(b);return b;
+}
+function categories(){
+ const subset=sorted.filter(a=>!root||a.root===all[root]);
+ const opts=[...new Set(subset.map(a=>a.cat))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ $('category').replaceChildren(new Option('Todas as categorias',''),...opts.map(c=>new Option(c,c)));
+ $('category').disabled=opts.length===1;
+ [...$('tabs').children].forEach((b,j)=>{b.classList.toggle('active',j===root);b.setAttribute('aria-pressed',String(j===root))})
+}
+function filter(){
+ const words=fold($('query').value).split(/\s+/);const cat=$('category').value;
+ results=sorted.filter(a=>(!root||a.root===all[root])&&(!cat||a.cat===cat)&&words.every(w=>a.search.includes(w)));
+ $('clear').hidden=!root&&!cat&&!$('query').value;page=0;draw();
+}
+function clearFilters(){root=0;$('query').value='';categories();filter()}
+all.forEach((s,j)=>{
+ const n=sorted.filter(x=>j===0||x.root===s).length;
+ let b=btn('',s,$('tabs'),()=>{root=j;categories();filter()});let num=document.createElement('span');num.textContent=n;b.appendChild(num)
+});
+$('showall').onclick=$('clear').onclick=clearFilters;$('query').oninput=filter;$('category').onchange=filter;
+function draw(){
+ const start=page*per,end=Math.min(results.length,start+per),pages=Math.ceil(results.length/per);
+ $('grid').replaceChildren();$('count').innerHTML=results.length?'<strong>'+ (start+1)+'–'+end+'</strong> de '+results.length+(results.length===1?' item':' itens'):'0 itens';
+ $('empty').hidden=results.length>0;$('pagination').hidden=pages<=1;$('num').textContent=(page+1)+' / '+pages;
+ $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+ for(let j=start;j<end;j++){
+  const entry=results[j];const card=btn('card'+(entry.root==='Bikes'?' bike':''),'',$('grid'),()=>choose(j));
+  card.innerHTML='<div class="art"><img loading="lazy" decoding="async" alt=""></div><div class="txt"><div><span class="sub"></span><b></b></div><em aria-hidden="true">↗</em></div>';
+  card.querySelector('img').src=pathTo(entry,angles[0]);card.querySelector('.sub').textContent=entry.cat;
+  card.querySelector('b').textContent=entry.name;
+ }
+}
+function turn(n){page+=n;draw();$('tools').scrollIntoView({block:'start'})}
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+const dlg=$('view'),canvas=$('canvas'),stage=$('stage'),photo=$('photo');
+function choose(j){
+ if(j<0||j>=results.length)return;
+ let keep=mode&&dlg.open;
+ current=results[j];selected=j;$('catName').textContent=current.folder;$('title').textContent=current.name;
+ $('path').textContent=current.path+'/';$('dim').textContent=current.size+' × '+current.size+' px';
+ $('bytes').textContent=(current.bytes/1048576).toLocaleString('pt-BR',{maximumFractionDigits:2})+' MB';
+ $('linkM').href=pathTo(current,'Modelo.glb');$('linkM').download=current.cat+' - '+current.name+'.glb';
+ $('back').disabled=j===0;$('forward').disabled=j===results.length-1;
+ $('thumbs').replaceChildren();
+ labels.forEach((l,k)=>{
+  let b=btn('',l,$('thumbs'),()=>showAngle(k));let im=new Image();im.alt='';im.src=pathTo(current,angles[k]);b.prepend(im)
+ });
+ if(!dlg.open)dlg.showModal();
+ dlg.scrollTop=0;showAngle(0);if(keep)begin3d()
+}
+function toggle(v){
+ mode=v;photo.hidden=v;canvas.hidden=!v;$('thumbs').hidden=v;$('spinHelp').hidden=!v;
+ $('groupUI').hidden=!v||!model||model.id!==current.id||model.groups.length<=1;
+ $('images').classList.toggle('active',!v);$('orbit').classList.toggle('active',v);
+ $('help').textContent=v?'Na vista 3D, gire o modelo livremente. O arquivo GLB mantém os materiais e os componentes originais.':'Escolha uma miniatura ou use as setas do teclado. Com zoom, arraste a imagem para ver os detalhes.';
+ $('linkP').textContent=v?'Abrir perspectiva':'Abrir PNG';
+}
+function showAngle(k){
+ asking=-1;toggle(false);angle=(k+8)%8;photo.src=pathTo(current,angles[angle]);photo.alt=current.name+' · '+labels[angle];$('linkP').href=photo.src;
+ $('notes').hidden=true;$('hint').textContent=String(angle+1).padStart(2,'0')+' / 08  ·  '+labels[angle];
+ [...$('thumbs').children].forEach((b,j)=>b.classList.toggle('active',j===angle));reset()
+}
+$('back').onclick=()=>choose(selected-1);$('forward').onclick=()=>choose(selected+1);
+$('exit').onclick=()=>dlg.close();dlg.onclose=()=>{asking=-1;mode=false;drag=null};
+dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+document.addEventListener('keydown',e=>{
+ if(!dlg.open||e.target.tagName==='SELECT')return;
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){
+  e.preventDefault();let step=e.key==='ArrowRight'?1:-1;if(mode){az+=step*.17;render()}else showAngle(angle+step)
+ }
+ if(e.key==='+'||e.key==='=')magnify(1.22);if(e.key==='-')magnify(.8)
+});
+function applyZoom(){
+ $('reset').textContent=Math.round(zoom*100)+'%';
+ const limX=stage.clientWidth*(zoom-1)/2,limY=stage.clientHeight*(zoom-1)/2;
+ dx=Math.max(-limX,Math.min(limX,dx));dy=Math.max(-limY,Math.min(limY,dy));
+ photo.style.transform='translate('+dx+'px,'+dy+'px) scale('+zoom+')';if(mode)render()
+}
+function reset(){zoom=1;dx=dy=0;applyZoom()}
+function magnify(f){zoom=Math.max(1,Math.min(6,zoom*f));applyZoom()}
+$('in').onclick=()=>magnify(1.25);$('out').onclick=()=>magnify(.8);$('reset').onclick=reset;
+$('bg').onclick=()=>stage.classList.toggle('dark');
+stage.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.00155))};
+stage.onpointerdown=e=>{if(e.target.closest('.control'))return;stage.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,e.pointerId]};
+stage.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag[2])return;
+ const x=e.clientX-drag[0],y=e.clientY-drag[1];drag[0]=e.clientX;drag[1]=e.clientY;
+ if(mode&&!e.shiftKey){az-=x*.009;el=Math.max(-1.57,Math.min(1.57,el+y*.009));render()}
+ else{dx+=x;dy+=y;applyZoom()}
+};
+stage.onlostpointercapture=stage.onpointerup=stage.onpointercancel=()=>drag=null;
+$('images').onclick=()=>showAngle(angle);$('orbit').onclick=()=>begin3d();
+let gl=null,prog,model=null,az=-.9,el=.32,node=-1;
+const vertex=`#version 300 es
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 normalIn;
+uniform mat3 camera;
+uniform vec2 scl;
+uniform vec2 pan;
+uniform vec3 focus;
+out vec3 direction;
+void main(){
+ vec3 v=camera*(pos-focus);
+ gl_Position=vec4(v.xy*scl+pan,-v.z*.23,1.);
+ direction=camera*normalIn;
+}`;
+const fragment=`#version 300 es
+precision highp float;
+in vec3 direction;
+uniform vec3 color;
+uniform vec2 surface;
+out vec4 pixel;
+void main(){
+ vec3 n=normalize(direction);
+ if(n.z<0.)n=-n;
+ vec3 e=reflect(vec3(0.,0.,-1.),n);
+ float r=surface.y,m=surface.x;
+ float k=max(dot(n,normalize(vec3(-.55,.78,.45))),0.);
+ float a=max(dot(n,normalize(vec3(.78,.34,.5))),0.);
+ float fill=.34+.58*k+.19*a+.12*n.y;
+ float hv=pow(1.-max(n.z,0.),3.);
+ float sky=.25+.39*max(0.,e.y);
+ vec3 d=color*color*(fill*(1.-.45*m)+m*sky);
+ float h=pow(max(0.,dot(e,normalize(vec3(-.58,.73,.29)))),mix(20.,4.,r));
+ float b=pow(max(0.,dot(e,normalize(vec3(.98,.42,-.31)))),mix(27.,5.,r));
+ vec3 spec=vec3(1.,.95,.87)*h+vec3(.69,.88,1.2)*b;
+ vec3 shade=d+(.125+color*color*m*1.4)*spec*(1.-r*.89)+vec3(.054,.09,.17)*hv;
+ pixel=vec4(sqrt(min(shade,vec3(1.))),1.);
+}`;
+function init(){
+ if(gl&&prog)return;
+ gl=canvas.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
+ if(!gl)throw Error('WebGL 2');
+ function shader(type,code){let s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+ let p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ gl.useProgram(p);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
+ prog={};for(const name of ['camera','scl','pan','focus','color','surface'])prog[name]=gl.getUniformLocation(p,name);
+}
+function fallback(){
+ let prev=angle;showAngle(prev);$('notes').hidden=false;
+ $('notes').textContent='Não foi possível abrir o 3D. Use um navegador com WebGL 2 ou abra o GLB no Blender. As oito vistas estão disponíveis.';
+}
+function begin3d(){
+ if(!dlg.open)return;asking=current.id;$('notes').hidden=true;
+ if(model&&model.id===asking){enter3D();return}
+ try{init()}catch(e){fallback();return}
+ $('hint').textContent='Carregando modelo…';
+ const s=document.createElement('script'),id=asking;
+ s.src='_catalogo/3d/'+String(id).padStart(3,'0')+'.js';
+ s.onerror=()=>{s.remove();if(id===asking)fallback()};s.onload=()=>s.remove();
+ document.head.append(s)
+}
+async function unpack(meta,b64){
+ const [id,n,m,draws,groups]=meta;
+ const packed=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+ const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'));
+ const bytes=await new Response(stream).arrayBuffer();
+ if(bytes.byteLength!==9*n+4*m)throw Error('Arquivo incompleto');
+ const dv=new Int16Array(bytes,0,3*n),dn=new Int8Array(bytes,6*n,3*n),di=new Uint8Array(bytes,9*n);
+ const v=new Float32Array(n*3),normal=new Int8Array(n*3),index=new Uint32Array(m);
+ for(let k=0;k<3;k++){
+  let sum=0;
+  for(let j=0;j<n;j++){
+   sum=(sum+dv[n*k+j])<<16>>16;v[j*3+k]=sum/32760;normal[j*3+k]=dn[n*k+j];
+  }
+ }
+ let val=0;
+ for(let j=0;j<m;j++){
+  val+=di[j]|(di[j+m]<<8)|(di[j+2*m]<<16)|(di[j+3*m]<<24);
+  index[j]=val;if(val>=n||val<0)throw Error('Índice inválido');
+ }
+ const bounds=()=>[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
+ const ext=groups.map(bounds),allExt=bounds();let off=0;
+ for(const a of draws){
+  a[1]=a[1].match(/../g).map(q=>parseInt(q,16)/255);
+  const g=ext[a[4]];a.push(off*4);
+  for(let j=0;j<a[0];j++){
+   let p=3*index[off++];
+   for(let k=0;k<3;k++){g[k]=Math.min(g[k],v[p+k]);g[k+3]=Math.max(g[k+3],v[p+k])}
+  }
+ }
+ for(const g of ext)for(let k=0;k<3;k++){allExt[k]=Math.min(g[k],allExt[k]);allExt[k+3]=Math.max(g[k+3],allExt[k+3])}
+ return {id,n,m,v,normal,index,draws,groups,ext,allExt};
+}
+async function oficina(meta,b64){
+ if(asking!==meta[0])return;
+ try{
+  let obj=await unpack(meta,b64);if(asking!==obj.id||!dlg.open)return;
+  if(model)model.buffers.forEach(b=>gl.deleteBuffer(b));
+  obj.buffers=[];
+  for(let [arr,slot,type] of [[obj.v,0,gl.FLOAT],[obj.normal,1,gl.BYTE],[obj.index,2,gl.UNSIGNED_INT]]){
+   const buf=gl.createBuffer();obj.buffers.push(buf);const target=slot===2?gl.ELEMENT_ARRAY_BUFFER:gl.ARRAY_BUFFER;
+   gl.bindBuffer(target,buf);gl.bufferData(target,arr,gl.STATIC_DRAW);
+   if(slot!==2){gl.enableVertexAttribArray(slot);gl.vertexAttribPointer(slot,3,type,slot===1,0,0)}
+  }
+  model=obj;enter3D()
+ }catch(e){if(asking===meta[0])fallback()}
+}
+function enter3D(){
+ toggle(true);node=-1;
+ $('groups').replaceChildren(new Option('Modelo completo','-1'),...model.groups.map((g,i)=>new Option(g,i)));
+ $('linkP').href=pathTo(current,angles[0]);$('hint').textContent='Arraste para girar';
+ home()
+}
+function home(){az=(current.root==='Personagem'?-32:-53)*Math.PI/180;el=current.cat==='Boneco'?.12:.37;reset()}
+$('center').onclick=home;$('groups').onchange=()=>{node=Number($('groups').value);reset()};
+function render(){
+ if(!mode||!model||!dlg.open)return;
+ let W=stage.clientWidth,H=stage.clientHeight;
+ if(W===0||H===0)return;
+ const dp=Math.min(window.devicePixelRatio||1,2);const w=Math.round(W*dp),h=Math.round(H*dp);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ gl.uniformMatrix3fv(prog.camera,false,[-sa,-ca*se,ca*ce,ca,-sa*se,sa*ce,0,ce,se]);
+ let g=node<0?model.allExt:model.ext[node];
+ const len=[g[3]-g[0],g[4]-g[1],g[5]-g[2]];
+ const width=Math.abs(sa)*len[0]+Math.abs(ca)*len[1];
+ const height=Math.abs(ca*se)*len[0]+Math.abs(sa*se)*len[1]+Math.abs(ce)*len[2];
+ const factor=1.78*zoom/Math.max(width/W,height/H,.000001);
+ gl.uniform3f(prog.focus,(g[0]+g[3])/2,(g[1]+g[4])/2,(g[2]+g[5])/2);
+ gl.uniform2f(prog.scl,factor/W,factor/H);gl.uniform2f(prog.pan,dx*2/W,-dy*2/H);
+ for(const [count,color,m,r,group,offset] of model.draws){
+  if(node!==-1&&group!==node)continue;
+  gl.uniform3fv(prog.color,color);gl.uniform2f(prog.surface,m,r);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,offset)
+ }
+}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();model=null;prog=null;if(mode)fallback()});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(mode)render()}).observe(stage);
+else window.addEventListener('resize',render);
+
+categories();filter();
+</script></body></html>

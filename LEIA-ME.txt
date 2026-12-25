@@ -1,0 +1,47 @@
+OFICINA 3D
+Bikes, peças e personagem
+
+Extraia o ZIP inteiro e abra Catalogo.html no navegador. Mantenha a pasta
+_catalogo ao lado do arquivo HTML. A coleção funciona sem internet.
+
+COMO EXPLORAR
+
+• Busque por nome, modelo ou cor. Use as abas e o filtro de categorias.
+• Clique em um item e selecione uma das oito vistas. As setas do teclado
+  mudam o ângulo. Use + ou − para ajustar o zoom e arraste para ver detalhes.
+• Em “Girar em 3D”, arraste para rodar o objeto. Nas bikes e nos bonecos,
+  use “Isolar componente” para examinar partes individuais. Se o navegador
+  não oferecer WebGL 2, abra o GLB em um visualizador 3D ou no Blender.
+• Para usar só as imagens, abra as pastas diretamente.
+
+CONTEÚDO
+
+Bikes          9 bicicletas completas
+Peças        222 modelos, com componentes avulsos, grupos e acessórios
+Personagem     3 bonecos vestidos e 35 variações de roupas e acessórios
+
+Cada uma das 269 pastas de modelo ou cor contém Modelo.glb e oito imagens
+PNG com fundo transparente. A numeração das vistas é a mesma em todas elas.
+
+01  Perspectiva dianteira       05  Traseira
+02  Direita                     06  Superior
+03  Frente                      07  Perspectiva traseira
+04  Esquerda                    08  Inferior
+
+Os PNGs são quadrados. Cada lado mede 1.440 px nas bikes, 1.184 px nos
+quadros e bonecos, 1.056 px nos grupos de transmissão e 928 px nos demais
+itens. O enquadramento se ajusta ao objeto em cada vista.
+
+ARQUIVOS 3D
+
+Os GLBs usam glTF 2.0 e materiais com cores e acabamento. No Blender,
+use Arquivo > Importar > glTF 2.0. As bikes e os personagens têm objetos
+nomeados. Ao trocar uma roupa, oculte a peça anterior antes de importar
+a nova. As roupas e acessórios do personagem compartilham a origem e a
+pose dos bonecos. Os modelos são estáticos, sem esqueleto de animação.
+
+As peças avulsas de bicicleta podem precisar de posicionamento e ajuste
+de escala na montagem. Os nomes de marcas e linhas identificam referências
+visuais. Os modelos são interpretações estilizadas e não têm medidas de
+fabricação ou compatibilidade mecânica verificadas. A imagem de capa é
+ilustrativa. As vistas de cada item foram renderizadas do modelo 3D.
